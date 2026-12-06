@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسة محمد بن عبد الوهاب للطفولة المبكرة | بوابة الإنجازات والمبادرات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1b4965;
+      --primary-light: #2c6e91;
+      --accent: #e07a5f;
+      --accent-soft: #fdf0ec;
+      --mint: #2a9d8f;
+      --mint-soft: #eaf6f4;
+      --gold: #e9c46a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
+    
+    /* شريط الإدارة العلوي */
+    .admin-bar {
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .admin-bar.active { display: flex; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* الترويسة */
+    header {
+      background: linear-gradient(135deg, #1b4965 0%, #2a9d8f 100%);
+      color: #fff;
+      padding: 28px 20px 56px;
+      text-align: center;
+      position: relative;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+    .top-nav {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-align: right; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.2rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+    .brand span { font-size: 0.8rem; opacity: 0.9; display: block; }
+
+    .btn {
+      border: none; cursor: pointer; font-weight: 700;
+      border-radius: 12px; padding: 9px 16px; font-size: 0.88rem;
+      transition: 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-glass { background: rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(6px); }
+    .btn-glass:hover { background: rgba(255,255,255,0.3); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 6px 12px; font-size: 0.8rem; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 12px; font-size: 0.8rem; }
+
+    .hero-content { max-width: 720px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.18);
+      padding: 5px 14px; border-radius: 99px; font-size: 0.82rem; margin-bottom: 12px;
+    }
+    .hero-content h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 10px; }
+    .hero-content p { font-size: 0.98rem; opacity: 0.95; }
+
+    /* الإحصائيات */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: -32px;
+      position: relative;
+      z-index: 10;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* كلمة المديرة */
+    .principal-box {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      margin: 28px 0;
+      border-right: 6px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .principal-box h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 8px; }
+    .principal-box p { color: #334155; font-size: 0.95rem; }
+    .principal-name { margin-top: 10px; font-weight: 800; color: var(--accent); font-size: 0.92rem; }
+
+    /* التصفية */
+    .section-head { text-align: center; margin: 32px 0 20px; }
+    .section-head h2 { font-size: 1.6rem; color: var(--primary); font-weight: 800; }
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      background: #fff; border: 1.5px solid var(--border); color: var(--text);
+      padding: 7px 16px; border-radius: 99px; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* بطاقات الإنجازات */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-cover {
+      height: 185px;
+      background: linear-gradient(135deg, #2a9d8f, #1b4965);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .card-cover-placeholder {
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+    }
+    .card-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(255,255,255,0.95); color: var(--primary);
+      padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
+    }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-date { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .card-title { font-size: 1.12rem; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .card-desc { font-size: 0.9rem; color: #475569; flex: 1; margin-bottom: 14px; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border); gap: 8px;
+    }
+    .card-owner { font-size: 0.8rem; font-weight: 700; color: var(--mint); }
+    .admin-card-btns { display: none; gap: 6px; }
+    body.is-admin .admin-card-btns { display: flex; }
+
+    /* التذييل */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 32px 18px 22px;
+      margin-top: 40px;
+    }
+    .tg-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0088cc; color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 12px; font-weight: 700; margin: 14px 0;
+    }
+    .footer-copy { font-size: 0.85rem; margin-top: 10px; }
+    .media-credit {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    /* النوافذ المنبثقة */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.6); z-index: 2000;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 480px;
+      max-height: 90vh; overflow-y: auto; padding: 22px;
+    }
+    .modal h3 { margin-bottom: 14px; color: var(--primary); font-size: 1.2rem; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.92rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .status-msg {
+      text-align: center; padding: 12px; font-size: 0.9rem; color: var(--primary); font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التحكم الإداري -->
+  <div class="admin-bar" id="adminBar">
+    <span>وضع الإدارة مفعّل — الحفظ سحابي فوري للجميع</span>
+    <div class="admin-actions">
+      <button class="btn btn-primary" onclick="openItemModal()">+ رفع إنجاز</button>
+      <button class="btn btn-glass" onclick="openSettingsModal()">الإعدادات والرمز</button>
+      <button class="btn btn-glass" onclick="logoutAdmin()">خروج</button>
+    </div>
+  </div>
+
+  <!-- الترويسة -->
+  <header>
+    <div class="top-nav">
+      <div class="brand">
+        <div class="brand-icon">م</div>
+        <div>
+          <h1>مدرسة محمد بن عبد الوهاب للطفولة المبكرة</h1>
+          <span>بوابة الإنجازات والمبادرات التربوية</span>
+        </div>
+      </div>
+      <button class="btn btn-glass" id="loginTriggerBtn" onclick="openLoginModal()">إدارة المحتوى</button>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">بيئة تعليمية محفزة ومبدعة</span>
+      <h2>الإنجازات والمبادرات المدرسية</h2>
+      <p>نوثّق هنا أبرز المبادرات التربوية والأنشطة الإبداعية التي تنفذها المدرسة لتنمية مهارات أطفالنا وبناء شخصياتهم.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الإحصائيات -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="statInitiatives">24</div>
+        <div class="stat-label">مبادرة تربوية</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statDiscipline">98%</div>
+        <div class="stat-label">نسبة الانضباط</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statProjects">15</div>
+        <div class="stat-label">مشروعاً تعليمياً</div>
+      </div>
+    </section>
+
+    <!-- كلمة مديرة المدرسة -->
+    <section class="principal-box">
+      <h3>كلمة مديرة المدرسة</h3>
+      <p>نؤمن في مدرسة محمد بن عبد الوهاب للطفولة المبكرة بأن الاستثمار الحقيقي يبدأ من السنوات الأولى للطفل، عبر بيئة آمنة، وتعليم ممتع، وشراكة فاعلة مع الأسرة لبناء جيل واثق ومبدع.</p>
+      <div class="principal-name">مديرة المدرسة: أ. بسمة العميري</div>
+    </section>
+
+    <!-- قسم الإنجازات -->
+    <section>
+      <div class="section-head">
+        <h2>معرض الإنجازات والمبادرات</h2>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterItems('all', this)">جميع الإنجازات</button>
+        <button class="filter-btn" onclick="filterItems('مبادرات تعليمية', this)">مبادرات تعليمية</button>
+        <button class="filter-btn" onclick="filterItems('انضباط وتميز سلوكي', this)">انضباط وتميز سلوكي</button>
+        <button class="filter-btn" onclick="filterItems('أنشطة وفعاليات', this)">أنشطة وفعاليات</button>
+      </div>
+
+      <div id="syncStatus" class="status-msg">جاري تحميل الإنجازات من السحابة...</div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer>
+    <div><strong>مدرسة محمد بن عبد الوهاب للطفولة المبكرة</strong></div>
+    <a class="tg-btn" id="telegramLink" href="https://t.me/" target="_blank" rel="noopener">قناة المدرسة الرسمية على التليجرام</a>
+    <div class="footer-copy">جميع الحقوق محفوظة &copy; 2026</div>
+    <div class="media-credit">المنسقة الاعلامية : شروق الأحمدي | امل الحارثي</div>
+  </footer>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>دخول إدارة المحتوى</h3>
+      <div class="form-group">
+        <label>رمز المرور الإداري</label>
+        <input type="password" id="adminPassInput" placeholder="أدخلي رمز المرور" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('loginModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="verifyAdmin()">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل إنجاز -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal">
+      <h3 id="itemModalTitle">رفع إنجاز جديد</h3>
+      <input type="hidden" id="editItemId" />
+      <div class="form-group">
+        <label>عنوان الإنجاز أو المبادرة</label>
+        <input type="text" id="itemTitle" placeholder="مثال: مبادرة القارئ الصغير" />
+      </div>
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="itemCategory">
+          <option value="مبادرات تعليمية">مبادرات تعليمية</option>
+          <option value="انضباط وتميز سلوكي">انضباط وتميز سلوكي</option>
+          <option value="أنشطة وفعاليات">أنشطة وفعاليات</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="text" id="itemDate" placeholder="مثال: جمادى الأولى 1448هـ" />
+      </div>
+      <div class="form-group">
+        <label>الجهة المنفذة</label>
+        <input type="text" id="itemOwner" placeholder="مثال: الصف الثاني الابتدائي" />
+      </div>
+      <div class="form-group">
+        <label>وصف مختصر</label>
+        <textarea id="itemDesc" rows="3" placeholder="اكتبي تفاصيل المبادرة وأثرها..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>صورة المبادرة (اختياري)</label>
+        <input type="file" id="itemImageFile" accept="image/*" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('itemModal')">إلغاء</button>
+        <button class="btn btn-mint" id="saveItemBtn" onclick="saveItem()">حفظ ونشر للجميع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات ورمز الدخول -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>إعدادات الموقع ورمز الإدارة</h3>
+      <div class="form-group">
+        <label>رمز الدخول الإداري الجديد</label>
+        <input type="text" id="setAdminPass" />
+      </div>
+      <div class="form-group">
+        <label>رابط قناة المدرسة على التليجرام</label>
+        <input type="url" id="setTelegramUrl" />
+      </div>
+      <div class="form-group">
+        <label>عدد المبادرات التربوية</label>
+        <input type="text" id="setStat1" />
+      </div>
+      <div class="form-group">
+        <label>نسبة الانضباط</label>
+        <input type="text" id="setStat2" />
+      </div>
+      <div class="form-group">
+        <label>عدد المشاريع التعليمية</label>
+        <input type="text" id="setStat3" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('settingsModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات سحابياً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ربط قاعدة بيانات Firebase Firestore السحابية -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ضعي هنا بيانات مشروعكِ من Firebase Console
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allItems = [];
+    let currentFilter = 'all';
+    let siteSettings = {
+      adminPass: 'admin2026',
+      telegramUrl: 'https://t.me/',
+      stat1: '24',
+      stat2: '98%',
+      stat3: '15'
+    };
+
+    const settingsRef = doc(db, "school_config", "main");
+    const itemsCol = collection(db, "school_achievements");
+
+    // الاستماع الفوري للإعدادات ورمز الدخول من السحابة
+    onSnapshot(settingsRef, async (snap) => {
+      if (snap.exists()) {
+        siteSettings = { ...siteSettings, ...snap.data() };
+      } else {
+        await setDoc(settingsRef, siteSettings);
+      }
+      document.getElementById('statInitiatives').textContent = siteSettings.stat1;
+      document.getElementById('statDiscipline').textContent = siteSettings.stat2;
+      document.getElementById('statProjects').textContent = siteSettings.stat3;
+      document.getElementById('telegramLink').href = siteSettings.telegramUrl;
+    });
+
+    // الاستماع الفوري للإنجازات من السحابة
+    const q = query(itemsCol, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      allItems = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById('syncStatus').style.display = allItems.length ? 'none' : 'block';
+      if (!allItems.length) {
+        document.getElementById('syncStatus').textContent = 'لا توجد إنجازات مضافة حالياً. يمكن للإدارة إضافتها من الأعلى.';
+      }
+      renderCards();
+    }, (err) => {
+      document.getElementById('syncStatus').textContent = 'تنبيه: تأكدي من وضع بيانات firebaseConfig الخاصة بمشروعكِ لتفعيل الحفظ السحابي.';
+    });
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const filtered = currentFilter === 'all'
+        ? allItems
+        : allItems.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-cover">
+            <span class="card-tag">${escapeHtml(item.category || 'مبادرة')}</span>
+            ${item.image
+              ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" />`
+              : `<div class="card-cover-placeholder">
+                   <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                     <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/>
+                   </svg>
+                   <div style="font-size:0.85rem;margin-top:6px;font-weight:700;">مدرسة محمد بن عبد الوهاب</div>
+                 </div>`
+            }
+          </div>
+          <div class="card-body">
+            <div class="card-date">${escapeHtml(item.date || '')}</div>
+            <h3 class="card-title">${escapeHtml(item.title || '')}</h3>
+            <p class="card-desc">${escapeHtml(item.desc || '')}</p>
+            <div class="card-footer">
+              <span class="card-owner">${escapeHtml(item.owner || 'إدارة المدرسة')}</span>
+              <div class="admin-card-btns">
+                <button class="btn btn-edit" onclick="window.editItem('${item.id}')">تعديل</button>
+                <button class="btn btn-danger" onclick="window.deleteItem('${item.id}')">حذف</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ضغط الصورة لتخزينها بسلاسة في السحابة
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.filterItems = (cat, btn) => {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    };
+
+    window.openLoginModal = () => document.getElementById('loginModal').classList.add('open');
+    window.closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+    window.verifyAdmin = () => {
+      const val = document.getElementById('adminPassInput').value.trim();
+      if (val === siteSettings.adminPass) {
+        document.body.classList.add('is-admin');
+        document.getElementById('adminBar').classList.add('active');
+        document.getElementById('loginTriggerBtn').style.display = 'none';
+        document.getElementById('adminPassInput').value = '';
+        closeModal('loginModal');
+      } else {
+        alert('رمز المرور غير صحيح');
+      }
+    };
+
+    window.logoutAdmin = () => {
+      document.body.classList.remove('is-admin');
+      document.getElementById('adminBar').classList.remove('active');
+      document.getElementById('loginTriggerBtn').style.display = 'inline-flex';
+    };
+
+    window.openItemModal = () => {
+      document.getElementById('itemModalTitle').textContent = 'رفع إنجاز جديد';
+      document.getElementById('editItemId').value = '';
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemDate').value = '';
+      document.getElementById('itemOwner').value = '';
+      document.getElementById('itemDesc').value = '';
+      document.getElementById('itemImageFile').value = '';
+      document.getElementById('itemModal').classList.add('open');
+    };
+
+    window.editItem = (id) => {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('itemModalTitle').textContent = 'تعديل الإنجاز';
+      document.getElementById('editItemId').value = id;
+      document.getElementById('itemTitle').value = item.title || '';
+      document.getElementById('itemCategory').value = item.category || 'مبادرات تعليمية';
+      document.getElementById('itemDate').value = item.date || '';
+      document.getElementById('itemOwner').value = item.owner || '';
+      document.getElementById('itemDesc').value = item.desc || '';
+      document.getElementById('itemImageFile').value = '';
+      document.getElementById('itemModal').classList.add('open');
+    };
+
+    window.saveItem = async () => {
+      const btn = document.getElementById('saveItemBtn');
+      const id = document.getElementById('editItemId').value;
+      const title = document.getElementById('itemTitle').value.trim();
+      if (!title) return alert('الرجاء كتابة عنوان الإنجاز');
+
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      try {
+        const file = document.getElementById('itemImageFile').files[0];
+        const compressedImg = await compressImage(file);
+
+        const payload = {
+          title,
+          category: document.getElementById('itemCategory').value,
+          date: document.getElementById('itemDate').value.trim(),
+          owner: document.getElementById('itemOwner').value.trim(),
+          desc: document.getElementById('itemDesc').value.trim()
+        };
+
+        if (compressedImg) payload.image = compressedImg;
+
+        if (id) {
+          await updateDoc(doc(db, "school_achievements", id), payload);
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(itemsCol, payload);
+        }
+        closeModal('itemModal');
+      } catch (e) {
+        alert('تعذر الحفظ: تأكدي من إعداد Firebase بشكل صحيح.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'حفظ ونشر للجميع';
+      }
+    };
+
+    window.deleteItem = async (id) => {
+      if (!confirm('هل أنتِ متأكدة من حذف هذا الإنجاز نهائياً؟')) return;
+      try {
+        await deleteDoc(doc(db, "school_achievements", id));
+      } catch (e) {
+        alert('تعذر الحذف، تحققي من الاتصال.');
+      }
+    };
+
+    window.openSettingsModal = () => {
+      document.getElementById('setAdminPass').value = siteSettings.adminPass;
+      document.getElementById('setTelegramUrl').value = siteSettings.telegramUrl;
+      document.getElementById('setStat1').value = siteSettings.stat1;
+      document.getElementById('setStat2').value = siteSettings.stat2;
+      document.getElementById('setStat3').value = siteSettings.stat3;
+      document.getElementById('settingsModal').classList.add('open');
+    };
+
+    window.saveSettings = async () => {
+      const newSettings = {
+        adminPass: document.getElementById('setAdminPass').value.trim() || 'admin2026',
+        telegramUrl: document.getElementById('setTelegramUrl').value.trim() || 'https://t.me/',
+        stat1: document.getElementById('setStat1').value.trim(),
+        stat2: document.getElementById('setStat2').value.trim(),
+        stat3: document.getElementById('setStat3').value.trim()
+      };
+      try {
+        await setDoc(settingsRef, newSettings);
+        alert('تم حفظ الإعدادات ورمز الدخول سحابياً للجميع');
+        closeModal('settingsModal');
+      } catch (e) {
+        alert('تعذر حفظ الإعدادات.');
+      }
+    };
+  </script>
+</body>
+</html>
