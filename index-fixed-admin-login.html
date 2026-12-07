@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة محمد بن عبد الوهاب للطفولة المبكرة | بوابة الإنجازات والمبادرات</title>
+    <!-- استيراد خطي Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- إعدادات الألوان والخطوط والحركات المخصصة في Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                        body: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        school: {
+                            navy: '#0C2D48',      // الأزرق الملكي العميق
+                            teal: '#145374',      // الأزرق المخضر الدافئ
+                            emerald: '#10B981',   // الأخضر الزمردي الحيوي
+                            emeraldDark: '#059669',
+                            coral: '#F97316',     // المرجاني الدافئ للطفولة المبكرة
+                            gold: '#F59E0B',      // الذهبي المشرق
+                            goldLight: '#FEF3C7',
+                            cream: '#FAF9F6',     // خلفية عاجية دافئة ومريحة
+                            skySoft: '#E0F2FE',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 15px 45px -12px rgba(12, 45, 72, 0.10)',
+                        'card': '0 8px 30px -4px rgba(12, 45, 72, 0.06)',
+                        'glow': '0 10px 30px -5px rgba(245, 158, 11, 0.4)',
+                        'coralGlow': '0 10px 25px -5px rgba(249, 115, 22, 0.35)',
+                    },
+                    animation: {
+                        'float-slow': 'float 7s ease-in-out infinite',
+                        'float-delayed': 'float 9s ease-in-out 2s infinite',
+                        'fade-up': 'fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(3deg)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-school-cream text-slate-800 font-sans antialiased selection:bg-school-coral selection:text-white overflow-x-hidden relative">
+
+    <!-- عناصر زخرفية عائمة في الخلفية لإضفاء روح إبداعية للطفولة المبكرة -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-32 right-[5%] w-72 h-72 rounded-full bg-gradient-to-tr from-amber-200/25 to-orange-100/20 blur-3xl animate-float-slow"></div>
+        <div class="absolute top-[45%] left-[3%] w-80 h-80 rounded-full bg-gradient-to-bl from-emerald-200/25 to-sky-200/20 blur-3xl animate-float-delayed"></div>
+        <div class="absolute bottom-20 right-[15%] w-96 h-96 rounded-full bg-gradient-to-t from-sky-100/30 to-amber-100/20 blur-3xl"></div>
+    </div>
+
+    <!-- 1. شريط التنقل العلوي (Navbar) -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/85 backdrop-blur-xl border-b border-slate-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 sm:h-20">
+                <!-- شعار واسم المدرسة -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="relative w-12 h-12 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-school-navy via-school-teal to-school-emerald flex items-center justify-center text-white shadow-md group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-school-gold"></i>
+                        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-school-coral border-2 border-white"></span>
+                    </div>
+                    <div>
+                        <span class="block text-sm sm:text-lg lg:text-xl font-black text-school-navy leading-snug">
+                            مدرسة محمد بن عبد الوهاب للطفولة المبكرة
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-school-teal">
+                            <span class="w-1.5 h-1.5 rounded-full bg-school-emerald"></span>
+                            بوابة الإنجازات والمبادرات التربوية
+                        </span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 font-bold text-sm text-slate-600">
+                    <a href="#hero" class="hover:text-school-navy transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-school-coral hover:after:w-full after:transition-all">الرئيسية</a>
+                    <a href="#principal-vision" class="hover:text-school-navy transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-school-coral hover:after:w-full after:transition-all">كلمة المديرة</a>
+                    <a href="#achievements" class="hover:text-school-navy transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-school-coral hover:after:w-full after:transition-all">الإنجازات والمبادرات</a>
+                    <a href="#events" class="hover:text-school-navy transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-school-coral hover:after:w-full after:transition-all">الأخبار والفعاليات</a>
+                </nav>
+
+                <!-- أزرار الإدارة وقائمة الجوال -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- زر دخول الإدارة (يظهر للزوار) -->
+                    <button id="admin-login-btn" onclick="openLoginModal()" class="flex items-center gap-2 bg-slate-100 hover:bg-school-navy text-school-navy hover:text-white border border-slate-200/80 font-extrabold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 rounded-2xl transition-all">
+                        <i data-lucide="lock" class="w-4 h-4 text-school-coral"></i>
+                        <span class="hidden sm:inline">إدارة المحتوى</span>
+                    </button>
+
+                    <!-- أزرار التحكم الإداري (تظهر فقط عند تسجيل دخول الإدارة) -->
+                    <div id="admin-controls-bar" class="hidden items-center gap-2">
+                        <button onclick="openAddModal()" class="flex items-center gap-1.5 bg-gradient-to-l from-school-coral to-amber-500 hover:from-amber-500 hover:to-school-coral text-white font-extrabold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 rounded-2xl shadow-coralGlow transition-all transform hover:-translate-y-0.5">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>رفع إنجاز</span>
+                        </button>
+                        <button onclick="openSettingsModal()" title="إعدادات الإحصائيات والتليجرام" class="p-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-school-navy border border-sky-200/70 transition-colors">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </button>
+                        <button onclick="logoutAdmin()" title="خروج من وضع الإدارة" class="p-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 transition-colors">
+                            <i data-lucide="log-out" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-2xl text-school-navy bg-slate-100/80 hover:bg-slate-200/70 transition-colors" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط تنبيه وضع الإدارة النشط -->
+        <div id="admin-status-banner" class="hidden bg-gradient-to-l from-emerald-600 to-school-teal text-white text-xs font-bold py-1.5 px-4 text-center">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                    وضع الإدارة مفعّل — أي إضافة أو تعديل يُحفظ سحابياً ويظهر فوراً لجميع الزوار
+                </span>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold text-slate-700 hover:bg-amber-50 hover:text-school-navy">الرئيسية</a>
+            <a href="#principal-vision" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold text-slate-700 hover:bg-amber-50 hover:text-school-navy">كلمة مديرة المدرسة</a>
+            <a href="#achievements" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold text-slate-700 hover:bg-amber-50 hover:text-school-navy">الإنجازات والمبادرات</a>
+            <a href="#events" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold text-slate-700 hover:bg-amber-50 hover:text-school-navy">الأخبار والفعاليات</a>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي الترحيبي الإبداعي (Hero Section) -->
+    <section id="hero" class="relative pt-28 pb-24 lg:pt-36 lg:pb-32 bg-gradient-to-br from-school-navy via-[#103B5C] to-school-teal text-white overflow-hidden">
+        <!-- أشكال هندسية وإبداعية ناعمة في خلفية الهيرو -->
+        <div class="absolute top-16 right-10 w-64 h-64 rounded-full bg-school-gold/15 blur-3xl pointer-events-none animate-float-slow"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-school-emerald/15 blur-3xl pointer-events-none animate-float-delayed"></div>
+        
+        <!-- أيقونات إبداعية شفافة عائمة -->
+        <div class="hidden md:block absolute top-32 left-[12%] text-white/10 animate-float-slow pointer-events-none">
+            <i data-lucide="star" class="w-16 h-16"></i>
+        </div>
+        <div class="hidden md:block absolute bottom-24 right-[8%] text-school-gold/15 animate-float-delayed pointer-events-none">
+            <i data-lucide="sun" class="w-20 h-20"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- النص الترحيبي -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-200 text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-school-gold animate-ping"></span>
+                        <span>نرعى البدايات المشرقة ونصنع شغف التعلّم</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[3.25rem] font-black leading-[1.25] tracking-tight">
+                        مدرسة <span class="text-transparent bg-clip-text bg-gradient-to-l from-school-gold via-amber-300 to-orange-300">محمد بن عبد الوهاب</span>
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl font-extrabold text-sky-100 mt-2">للطفولة المبكرة</span>
+                    </h1>
+
+                    <p class="text-slate-200/90 font-body text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        منصة إبداعية توثّق خطوات التميز، المبادرات التربوية الملهمة، والأنشطة التفاعلية التي تبني شخصية الطفل وتنمّي فضوله المعرفي في بيئة تربوية آمنة ومحفّزة.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+                        <a href="#achievements" class="inline-flex items-center gap-2.5 bg-gradient-to-l from-school-gold to-amber-400 hover:from-amber-400 hover:to-school-gold text-school-navy font-black px-7 py-4 rounded-2xl shadow-glow transition-all transform hover:-translate-y-1">
+                            <span>استعراض الإنجازات</span>
+                            <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#principal-vision" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-6 py-4 rounded-2xl backdrop-blur-md transition-all">
+                            <i data-lucide="quote" class="w-5 h-5 text-amber-300"></i>
+                            <span>كلمة مديرة المدرسة</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة المؤشرات الإحصائية بتصميم Bento عصري -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-6 sm:p-8 shadow-2xl">
+                        <!-- شريط علوي للبطاقة -->
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-school-gold/20 text-school-gold flex items-center justify-center">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-sm sm:text-base font-extrabold text-white">حصاد التميز والعطاء</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-school-emerald/25 text-emerald-200 text-xs font-extrabold border border-emerald-400/20">
+                                محدث سحابياً
+                            </span>
+                        </div>
+
+                        <!-- شبكة الإحصائيات التفاعلية -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="group bg-school-navy/50 hover:bg-school-navy/70 border border-white/10 hover:border-school-gold/50 rounded-3xl p-5 text-center transition-all duration-300">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-emerald-600/25 text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                                </div>
+                                <div id="stat-initiatives" class="text-3xl sm:text-4xl font-black text-white">—</div>
+                                <div class="text-xs sm:text-sm text-sky-100/80 font-bold mt-1">مبادرة تربوية</div>
+                            </div>
+
+                            <div class="group bg-school-navy/50 hover:bg-school-navy/70 border border-white/10 hover:border-school-gold/50 rounded-3xl p-5 text-center transition-all duration-300">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-400/25 to-orange-500/25 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="smile" class="w-6 h-6"></i>
+                                </div>
+                                <div id="stat-students" class="text-3xl sm:text-4xl font-black text-white">—</div>
+                                <div class="text-xs sm:text-sm text-sky-100/80 font-bold mt-1">طفل وطفلة مبدعين</div>
+                            </div>
+
+                            <div class="group bg-school-navy/50 hover:bg-school-navy/70 border border-white/10 hover:border-school-gold/50 rounded-3xl p-5 text-center transition-all duration-300">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-sky-400/25 to-blue-500/25 text-sky-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+                                </div>
+                                <div id="stat-events" class="text-3xl sm:text-4xl font-black text-white">—</div>
+                                <div class="text-xs sm:text-sm text-sky-100/80 font-bold mt-1">فعالية وبرنامج إثرائي</div>
+                            </div>
+
+                            <div class="group bg-school-navy/50 hover:bg-school-navy/70 border border-white/10 hover:border-school-gold/50 rounded-3xl p-5 text-center transition-all duration-300">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-rose-400/25 to-orange-500/25 text-orange-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                                </div>
+                                <div id="stat-partnership" class="text-3xl sm:text-4xl font-black text-white">—</div>
+                                <div class="text-xs sm:text-sm text-sky-100/80 font-bold mt-1">شراكة أسرية فاعلة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- فاصل موجي إبداعي أسفل القسم الرئيسي -->
+        <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+            <svg class="relative block w-full h-10 sm:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#FAF9F6"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 3. قسم كلمة مديرة المدرسة ورؤية الطفولة المبكرة -->
+    <section id="principal-vision" class="relative z-10 pt-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-[2.25rem] p-6 sm:p-10 lg:p-12 shadow-soft border border-slate-200/70 relative overflow-hidden">
+            <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-gradient-to-br from-amber-100 to-orange-50 pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-tr from-sky-100 to-emerald-50 pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+                <!-- بطاقة تعريف المديرة -->
+                <div class="lg:col-span-4">
+                    <div class="bg-gradient-to-b from-school-navy to-school-teal rounded-3xl p-7 text-white text-center shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-school-gold via-school-coral to-school-emerald"></div>
+                        
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-inner transform -rotate-3 hover:rotate-0 transition-transform">
+                            <i data-lucide="award" class="w-12 h-12 text-school-gold"></i>
+                        </div>
+
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-school-gold/20 text-amber-200 text-xs font-extrabold mb-2">
+                            قيادة تربوية ملهمة
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-black text-white">أ. بسمة العميري</h3>
+                        <p class="text-xs sm:text-sm text-sky-200 font-bold mt-1">
+                            مديرة مدرسة محمد بن عبد الوهاب للطفولة المبكرة
+                        </p>
+
+                        <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-center gap-4 text-xs text-slate-200">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-school-gold"></i>
+                                <span>رعاية وإبداع</span>
+                            </span>
+                            <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-school-emerald"></i>
+                                <span>بيئة آمنة</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نص الكلمة والرسالة التربوية -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 text-xs sm:text-sm font-extrabold">
+                        <i data-lucide="message-square-quote" class="w-4 h-4 text-school-coral"></i>
+                        <span>كلمة مديرة المدرسة</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-black text-school-navy leading-snug">
+                        نؤمن أن مرحلة الطفولة المبكرة هي البذرة الأولى لصناعة جيل مبدع وواثق
+                    </h2>
+
+                    <p class="text-slate-600 font-body text-base sm:text-lg leading-relaxed">
+                        "في <strong class="text-school-navy">مدرسة محمد بن عبد الوهاب للطفولة المبكرة</strong>، نعمل بروح الفريق الواحد لنصنع من كل يوم دراسي تجربة مليئة بالاكتشاف والبهجة. إن هذه الإنجازات والمبادرات التي نعرضها اليوم هي ثمرة عطاء كادرنا التعليمي المخلص، وتعاون أسرنا الكريمة، وشغف أطفالنا الصغار الذين يخطون أولى خطواتهم نحو مستقبل مشرق."
+                    </p>
+
+                    <!-- ركائز المدرسة الثلاث -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="puzzle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-black text-school-navy">التعلّم باللعب</div>
+                                <div class="text-[11px] text-slate-500">تنمية الفضول والاستكشاف</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-black text-school-navy">بناء القيم</div>
+                                <div class="text-[11px] text-slate-500">تعزيز السلوك الإيجابي</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-black text-school-navy">الشراكة الأسرية</div>
+                                <div class="text-[11px] text-slate-500">تكامل البيت والمدرسة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم الإنجازات والمبادرات المدرسية -->
+    <section id="achievements" class="relative z-10 py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- عنوان القسم -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-school-emerald/10 text-school-emeraldDark font-extrabold text-xs sm:text-sm">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                سجل الإبداع والعطاء
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-school-navy">الإنجازات والمبادرات المدرسية</h2>
+            <p class="text-slate-600 font-body text-sm sm:text-base">
+                استعرضوا أحدث المبادرات التربوية والأنشطة الإبداعية التي نفذتها المدرسة لتنمية مهارات أطفالنا وبناء شخصياتهم.
+            </p>
+        </div>
+
+        <!-- أزرار التصفية التفاعلية -->
+        <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+            <button onclick="filterAchievements('all')" data-category="all" class="filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-school-navy text-white shadow-md">
+                جميع الإنجازات
+            </button>
+            <button onclick="filterAchievements('مبادرات تعليمية')" data-category="مبادرات تعليمية" class="filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-600 hover:bg-amber-50 hover:text-school-navy border border-slate-200/80 shadow-sm">
+                مبادرات تعليمية
+            </button>
+            <button onclick="filterAchievements('انضباط وتميز سلوكي')" data-category="انضباط وتميز سلوكي" class="filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-600 hover:bg-amber-50 hover:text-school-navy border border-slate-200/80 shadow-sm">
+                انضباط وتميز سلوكي
+            </button>
+            <button onclick="filterAchievements('أنشطة وفعاليات')" data-category="أنشطة وفعاليات" class="filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-600 hover:bg-amber-50 hover:text-school-navy border border-slate-200/80 shadow-sm">
+                أنشطة وفعاليات
+            </button>
+        </div>
+
+        <!-- مؤشر التحميل السحابي -->
+        <div id="loading-indicator" class="text-center py-12">
+            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white shadow-sm border border-slate-200/70 text-school-navy font-bold text-sm">
+                <span class="w-5 h-5 border-2 border-school-coral border-t-transparent rounded-full animate-spin"></span>
+                <span>جاري تحميل أحدث الإنجازات والمبادرات...</span>
+            </div>
+        </div>
+
+        <!-- شبكة عرض البطاقات -->
+        <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- يتم توليد البطاقات ديناميكياً من قاعدة البيانات السحابية -->
+        </div>
+    </section>
+
+    <!-- 5. قسم الأخبار والفعاليات القادمة -->
+    <section id="events" class="relative z-10 py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-school-navy via-[#123D60] to-school-teal rounded-[2.25rem] p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-72 h-72 bg-school-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-72 h-72 bg-school-emerald/15 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-extrabold border border-white/15">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        أجندة الطفولة المبكرة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black leading-snug">أبرز الفعاليات والبرامج القادمة</h2>
+                    <p class="text-sky-100/85 font-body text-sm sm:text-base leading-relaxed">
+                        محطات تربوية وتفاعلية قادمة نشارك فيها أطفالنا وأسرهم أجمل اللحظات التعليمية والترفيهية الهادفة.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-amber-300 font-extrabold text-xs">
+                                <i data-lucide="sun" class="w-4 h-4"></i>
+                                <span>الأسبوع القادم</span>
+                            </span>
+                            <span class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                                <i data-lucide="palette" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-extrabold text-base sm:text-lg mb-1.5">مهرجان الألوان والإبداع الصغير</h3>
+                        <p class="text-xs text-sky-100/80 leading-relaxed">ورش فنية وتعبيرية لتنمية الحس الجمالي والمهارات الحركية الدقيقة للأطفال.</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 hover:bg-white/15 transition-all hover:-translate-y-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-300 font-extrabold text-xs">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>نهاية الشهر</span>
+                            </span>
+                            <span class="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <h3 class="font-extrabold text-base sm:text-lg mb-1.5">ملتقى القارئ الصغير والأسرة</h3>
+                        <p class="text-xs text-sky-100/80 leading-relaxed">جلسات حكواتي تفاعلية بمشاركة الأمهات لتعزيز حب القراءة والاستماع لدى الأطفال.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم التذييل (Footer) -->
+    <footer class="relative z-10 bg-school-navy text-slate-300 pt-16 pb-8 border-t border-white/10 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- معلومات المدرسة -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-school-gold shrink-0">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-base sm:text-lg font-black text-white leading-snug">
+                                مدرسة محمد بن عبد الوهاب للطفولة المبكرة
+                            </span>
+                            <span class="block text-xs text-emerald-300 font-bold mt-0.5">
+                                بقيادة مديرة المدرسة: أ. بسمة العميري
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 font-body leading-relaxed">
+                        بيئة تربوية ملهمة ترعى الطفولة المبكرة، تنمّي المهارات الإبداعية، وتوثّق كل خطوة نجاح بالشراكة مع الأسرة والمجتمع.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" class="hover:text-school-gold transition-colors">الصفحة الرئيسية</a></li>
+                        <li><a href="#principal-vision" class="hover:text-school-gold transition-colors">كلمة مديرة المدرسة</a></li>
+                        <li><a href="#achievements" class="hover:text-school-gold transition-colors">سجل الإنجازات والمبادرات</a></li>
+                        <li>
+                            <button onclick="openLoginModal()" class="hover:text-school-coral transition-colors text-right inline-flex items-center gap-1.5">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                                <span>دخول الإدارة والتنسيق الإعلامي</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- القنوات الرسمية والتواصل -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">قنواتنا الرسمية</h4>
+                    <p class="text-sm text-slate-400 font-body mb-4">تابعوا التغطيات اليومية والنشرات التربوية عبر قناتنا الرسمية على التليجرام:</p>
+                    <a id="telegram-link-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#229ED9] hover:bg-[#1d8cc2] text-white font-bold text-sm px-5 py-3.5 rounded-2xl shadow-md transition-all hover:-translate-y-0.5">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span>قناة المدرسة الرسمية على تليجرام</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- حقوق النشر وتوقيع المنسقتين الإعلاميتين بخط صغير في الأسفل -->
+            <div class="pt-7 flex flex-col items-center text-center gap-2">
+                <p class="text-xs text-slate-400">© 2026 جميع الحقوق محفوظة لـ مدرسة محمد بن عبد الوهاب للطفولة المبكرة.</p>
+                <p class="text-[11px] text-slate-400/80 font-medium tracking-wide pt-1">
+                    المنسقة الاعلامية : شروق الأحمدي | امل الحارثي
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. نافذة تسجيل دخول الإدارة -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-school-navy/75 backdrop-blur-md">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative animate-fade-up">
+            <button onclick="closeLoginModal()" class="absolute top-5 left-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center space-y-2 mb-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-school-navy to-school-teal text-school-gold flex items-center justify-center shadow-md">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-black text-school-navy">بوابة الإدارة والتنسيق الإعلامي</h3>
+                <p class="text-xs text-slate-500">أدخلي رمز المرور الإداري لتفعيل صلاحية رفع وتعديل المحتوى</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div class="space-y-3">
+                    <div>
+                        <label for="admin-email" class="block text-xs font-extrabold text-school-navy mb-1.5">البريد الإلكتروني الإداري</label>
+                        <input type="email" id="admin-email" required autocomplete="username" placeholder="name@example.com" dir="ltr" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm text-left">
+                    </div>
+                    <div>
+                        <label for="admin-password" class="block text-xs font-extrabold text-school-navy mb-1.5">كلمة المرور</label>
+                        <input type="password" id="admin-password" required autocomplete="current-password" placeholder="أدخلي كلمة المرور" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm text-center">
+                    </div>
+                    <p class="text-[11px] text-slate-400 text-center">الدخول مخصص للحسابات الإدارية المعتمدة في Firebase.</p>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl text-sm font-extrabold bg-gradient-to-l from-school-navy to-school-teal hover:opacity-95 text-white shadow-md transition-all">
+                    تفعيل لوحة الإدارة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. نافذة إضافة أو تعديل إنجاز (مع رفع صورة من الجهاز) -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-school-navy/75 backdrop-blur-md overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8 relative animate-fade-up">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-school-coral/20 to-amber-500/20 text-school-coral flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-form-title" class="text-lg sm:text-xl font-black text-school-navy">رفع إنجاز أو مبادرة جديدة</h3>
+                        <p class="text-xs text-slate-500">يُحفظ مباشرة في السحابة ويظهر فوراً لجميع زوار الموقع</p>
+                    </div>
+                </div>
+                <button onclick="closeAddModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="achievement-form" onsubmit="handleSaveAchievement(event)" class="mt-6 space-y-4">
+                <input type="hidden" id="edit-doc-id" value="">
+                <input type="hidden" id="uploaded-image-data" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1.5">عنوان الإنجاز / المبادرة *</label>
+                        <input type="text" id="input-title" required placeholder="مثال: مبادرة القارئ الصغير" oninput="updateLivePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1.5">التصنيف *</label>
+                        <select id="input-category" onchange="updateLivePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm bg-white">
+                            <option value="مبادرات تعليمية">مبادرات تعليمية</option>
+                            <option value="انضباط وتميز سلوكي">انضباط وتميز سلوكي</option>
+                            <option value="أنشطة وفعاليات">أنشطة وفعاليات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1.5">الجهة المنفذة *</label>
+                        <input type="text" id="input-author" required placeholder="مثال: معلمات الطفولة المبكرة" oninput="updateLivePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1.5">التاريخ *</label>
+                        <input type="text" id="input-date" required placeholder="مثال: 15 جمادى الأولى 1448هـ" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <!-- رفع صورة مباشرة من الجهاز أو إدخال رابط -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+                    <label class="block text-xs font-extrabold text-school-navy">صورة الإنجاز (اختاري صورة من جهازك أو ضعي رابطاً):</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                        <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border-2 border-dashed border-school-coral/50 hover:border-school-coral text-school-navy font-bold text-xs cursor-pointer transition-colors">
+                            <i data-lucide="image-plus" class="w-4 h-4 text-school-coral"></i>
+                            <span id="file-label-text">اختيار صورة من الجهاز</span>
+                            <input type="file" id="input-file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                        </label>
+                        <input type="url" id="input-image" placeholder="أو رابط صورة مباشر https://..." oninput="handleUrlImageInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral outline-none text-xs text-left bg-white" dir="ltr">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-school-navy mb-1.5">وصف الإنجاز وأثره التربوي *</label>
+                    <textarea id="input-desc" rows="3" required placeholder="اكتبي تفاصيل المبادرة وأهدافها وأبرز نتائجها..." oninput="updateLivePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-school-coral focus:ring-2 focus:ring-school-coral/20 outline-none text-sm"></textarea>
+                </div>
+
+                <!-- قسم المعاينة الفورية للبطاقة -->
+                <div class="bg-amber-50/50 rounded-2xl p-4 border border-dashed border-amber-300">
+                    <span class="block text-[11px] font-extrabold text-amber-800 mb-2">معاينة فورية للبطاقة:</span>
+                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center gap-4">
+                        <img id="preview-img" src="https://placehold.co/120x120/0C2D48/F59E0B?text=مبادرة" alt="معاينة" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <span id="preview-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-school-emerald/10 text-school-emeraldDark text-[10px] font-extrabold mb-1">مبادرات تعليمية</span>
+                            <h4 id="preview-title" class="font-extrabold text-school-navy text-sm truncate">عنوان الإنجاز سيظهر هنا</h4>
+                            <p id="preview-desc" class="text-xs text-slate-500 truncate">وصف مختصر للإنجاز وأثره في البيئة المدرسية...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" id="save-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-l from-school-navy to-school-teal hover:opacity-95 text-white shadow-md transition-all">
+                        حفظ ونشر للجميع
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. نافذة إعدادات الموقع (الإحصائيات، رابط التليجرام، وتغيير رمز الإدارة) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-school-navy/75 backdrop-blur-md overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8 relative animate-fade-up">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-100 text-school-navy flex items-center justify-center">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-school-navy">إعدادات البوابة والإحصائيات</h3>
+                        <p class="text-xs text-slate-500">تحديث أرقام الحصاد ورابط التليجرام لجميع الزوار</p>
+                    </div>
+                </div>
+                <button onclick="closeSettingsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveSettings(event)" class="mt-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1">عدد المبادرات التربوية</label>
+                        <input type="text" id="set-initiatives" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1">عدد الأطفال المبدعين</label>
+                        <input type="text" id="set-students" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1">الفعاليات والبرامج</label>
+                        <input type="text" id="set-events" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-school-navy mb-1">نسبة الشراكة الأسرية</label>
+                        <input type="text" id="set-partnership" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-school-navy mb-1">رابط قناة المدرسة على التليجرام</label>
+                    <input type="url" id="set-telegram" placeholder="https://t.me/..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left">
+                </div>
+
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-school-navy text-white shadow-md">حفظ الإعدادات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10. نافذة تأكيد الحذف المخصصة (بدلاً من confirm) -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-school-navy/75 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4 animate-fade-up">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-black text-school-navy">حذف الإنجاز؟</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">سيتم حذف هذا الإنجاز نهائياً من البوابة ولن يظهر للزوار بعد الآن.</p>
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button onclick="closeDeleteModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">تراجع</button>
+                <button id="confirm-delete-btn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white hover:bg-rose-700 shadow-md">نعم، احذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. نافذة منبثقة لعرض تفاصيل الإنجاز عند النقر على البطاقة -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-school-navy/75 backdrop-blur-md overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl my-8 relative animate-fade-up">
+            <button onclick="closeDetailsModal()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/95 text-school-navy hover:bg-white flex items-center justify-center shadow-md transition-transform hover:scale-105">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="detail-img" src="" alt="صورة الإنجاز" class="w-full h-64 sm:h-80 object-cover">
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="detail-cat" class="px-3.5 py-1 rounded-full bg-school-emerald/15 text-school-emeraldDark text-xs font-extrabold"></span>
+                    <span id="detail-date" class="text-xs font-bold text-slate-400 flex items-center gap-1">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span></span>
+                    </span>
+                </div>
+                <h3 id="detail-title" class="text-2xl font-black text-school-navy"></h3>
+                <p id="detail-desc" class="text-slate-600 font-body text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs font-bold text-school-navy">
+                        <i data-lucide="user-check" class="w-4 h-4 text-school-coral"></i>
+                        <span id="detail-author"></span>
+                    </div>
+                    <button onclick="closeDetailsModal()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه أنيقة (Toast) -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-school-navy text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-school-emerald/25 text-emerald-300 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <span id="toast-message" class="text-sm font-bold">تمت العملية بنجاح!</span>
+    </div>
+
+    <!-- ربط Firebase Firestore و Auth لإدارة المحتوى السحابي الفوري -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+            onSnapshot, setDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getStorage, ref, uploadBytes, getDownloadURL
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // إعدادات مشروع Firebase الخاص بالمدرسة
+        const firebaseConfig = {
+            apiKey: "AIzaSyDpBdV9f1ARaihSZ11P5TjHWFhngJqv3T4",
+            authDomain: "mohammed-school.firebaseapp.com",
+            projectId: "mohammed-school",
+            storageBucket: "mohammed-school.firebasestorage.app",
+            messagingSenderId: "414962881801",
+            appId: "1:414962881801:web:c5a85c6da9a9340d676fd8",
+            measurementId: "G-6G2YQWMYWT"
+        };
+
+        // مهم: استبدلي القيمة أدناه بمعرّف UID لحساب الإدارة من Firebase Authentication.
+        // هذا المعرّف ليس كلمة مرور، ويجب وضعه أيضًا في firestore.rules و storage.rules.
+        const ADMIN_UIDS = ["Y4rg3vudssXWCWXbZC3cdKBJ5mv1"];
+        const appId = "mbaw-early-childhood";
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        let currentUser = null;
+        let isAdminMode = false;
+        let currentFilter = 'all';
+        let achievementsList = [];
+        let selectedImageFile = null;
+        let pendingDeleteId = null;
+        let unsubscribeAchievements = null;
+        let unsubscribeSettings = null;
+        let siteSettings = {
+            initiatives: "—", students: "—", events: "—", partnership: "—",
+            telegramUrl: ""
+        };
+
+        const achievementsCollection = () => collection(db, 'artifacts', appId, 'public', 'data', 'school_achievements');
+        const settingsDocument = () => doc(db, 'artifacts', appId, 'public', 'data', 'school_settings', 'main');
+        const isApprovedAdmin = (user) => !!user && ADMIN_UIDS.includes(user.uid);
+
+        function escapeHTML(value = '') {
+            return String(value).replace(/[&<>"']/g, (char) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function safeImageUrl(value) {
+            try {
+                const url = new URL(String(value || ''), window.location.href);
+                return ['https:', 'http:'].includes(url.protocol) ? url.href : 'https://placehold.co/800x500/0C2D48/F59E0B?text=إنجاز+مدرسي';
+            } catch {
+                return 'https://placehold.co/800x500/0C2D48/F59E0B?text=إنجاز+مدرسي';
+            }
+        }
+
+        function safeTelegramUrl(value) {
+            try {
+                const url = new URL(String(value || ''));
+                return url.protocol === 'https:' && (url.hostname === 't.me' || url.hostname === 'telegram.me') ? url.href : '';
+            } catch {
+                return '';
+            }
+        }
+
+        function setAdminUI(enabled) {
+            isAdminMode = enabled;
+            document.getElementById('admin-login-btn').classList.toggle('hidden', enabled);
+            const controls = document.getElementById('admin-controls-bar');
+            controls.classList.toggle('hidden', !enabled);
+            controls.classList.toggle('flex', enabled);
+            document.getElementById('admin-status-banner').classList.toggle('hidden', !enabled);
+            renderAchievements(currentFilter);
+        }
+
+        async function initApp() {
+            lucide.createIcons();
+            document.getElementById('loading-indicator').classList.remove('hidden');
+
+            onAuthStateChanged(auth, async (user) => {
+                currentUser = user;
+                if (user && isApprovedAdmin(user)) {
+                    setAdminUI(true);
+                } else {
+                    if (user) await signOut(auth);
+                    setAdminUI(false);
+                }
+            });
+
+            subscribeToAchievements();
+            subscribeToSettings();
+        }
+
+        function subscribeToAchievements() {
+            if (unsubscribeAchievements) unsubscribeAchievements();
+            unsubscribeAchievements = onSnapshot(achievementsCollection(), (snapshot) => {
+                document.getElementById('loading-indicator').classList.add('hidden');
+                achievementsList = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+                achievementsList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAchievements(currentFilter);
+            }, (error) => {
+                console.error('تعذر تحميل الإنجازات:', error);
+                document.getElementById('loading-indicator').classList.add('hidden');
+                showToast('تعذر تحميل الإنجازات. تحققي من قواعد Firestore.');
+            });
+        }
+
+        function subscribeToSettings() {
+            if (unsubscribeSettings) unsubscribeSettings();
+            unsubscribeSettings = onSnapshot(settingsDocument(), (snapshot) => {
+                if (snapshot.exists()) siteSettings = { ...siteSettings, ...snapshot.data() };
+                applySettingsToUI();
+            }, (error) => {
+                console.error('تعذر تحميل الإعدادات:', error);
+                showToast('تعذر تحميل إعدادات الموقع.');
+            });
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('stat-initiatives').innerText = siteSettings.initiatives || '—';
+            document.getElementById('stat-students').innerText = siteSettings.students || '—';
+            document.getElementById('stat-events').innerText = siteSettings.events || '—';
+            document.getElementById('stat-partnership').innerText = siteSettings.partnership || '—';
+            const link = document.getElementById('telegram-link-btn');
+            const validLink = safeTelegramUrl(siteSettings.telegramUrl);
+            if (validLink) {
+                link.href = validLink;
+                link.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                link.href = '#';
+                link.classList.add('opacity-50', 'pointer-events-none');
+            }
+        }
+
+        function renderAchievements(category) {
+            const grid = document.getElementById('achievements-grid');
+            const filtered = category === 'all' ? achievementsList : achievementsList.filter(item => item.category === category);
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200/70 p-8"><p class="text-slate-500 font-bold text-sm">لا توجد إنجازات منشورة حاليًا.</p></div>`;
+                return;
+            }
+
+            // جميع النصوص القادمة من قاعدة البيانات تُعالج قبل إدراجها في HTML.
+            grid.innerHTML = filtered.map((item, index) => {
+                const id = escapeHTML(item.id);
+                const image = escapeHTML(safeImageUrl(item.image));
+                const title = escapeHTML(item.title || 'إنجاز مدرسي');
+                const categoryText = escapeHTML(item.category || '');
+                const date = escapeHTML(item.date || '');
+                const description = escapeHTML(item.description || '');
+                const author = escapeHTML(item.author || '');
+                return `
+                <article onclick="openDetailsModal('${id}')" style="animation-delay:${index * 70}ms" class="animate-fade-up opacity-0 group cursor-pointer bg-white rounded-[2rem] overflow-hidden border border-slate-200/70 shadow-card hover:shadow-soft hover:-translate-y-2 transition-all duration-300 flex flex-col relative">
+                    <div class="relative h-56 overflow-hidden bg-slate-100">
+                        <img src="${image}" alt="${title}" onerror="this.src='https://placehold.co/800x500/0C2D48/F59E0B?text=إنجاز+مدرسي'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-school-navy/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-school-navy text-xs font-extrabold shadow-sm">${categoryText}</span>
+                        ${isAdminMode ? `<div class="absolute top-4 left-4 flex items-center gap-1.5 z-20" onclick="event.stopPropagation()">
+                            <button onclick="openEditModal('${id}')" title="تعديل الإنجاز" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-amber-500 text-school-navy hover:text-white flex items-center justify-center shadow-md transition-colors"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="promptDeleteAchievement('${id}')" title="حذف الإنجاز" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center shadow-md transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>` : ''}
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-bold"><i data-lucide="calendar" class="w-3.5 h-3.5 text-school-coral"></i><span>${date}</span></div>
+                            <h3 class="text-lg sm:text-xl font-black text-school-navy group-hover:text-school-teal transition-colors line-clamp-2">${title}</h3>
+                            <p class="text-slate-600 font-body text-xs sm:text-sm leading-relaxed line-clamp-2">${description}</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold">
+                            <span class="text-slate-500 truncate max-w-[68%] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-school-emerald"></span>${author}</span>
+                            <span class="text-school-coral group-hover:translate-x-[-4px] transition-transform inline-flex items-center gap-1"><span>التفاصيل</span><i data-lucide="arrow-left" class="w-4 h-4"></i></span>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        window.filterAchievements = function(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach((button) => {
+                const active = button.getAttribute('data-category') === category;
+                button.className = active
+                    ? 'filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-school-navy text-white shadow-md'
+                    : 'filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-600 hover:bg-amber-50 hover:text-school-navy border border-slate-200/80 shadow-sm';
+            });
+            renderAchievements(category);
+        };
+
+        window.openLoginModal = function() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.getElementById('admin-email').focus();
+        };
+        window.closeLoginModal = function() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.getElementById('admin-password').value = '';
+        };
+        window.handleAdminLogin = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            try {
+                const credential = await signInWithEmailAndPassword(auth, email, password);
+                if (!isApprovedAdmin(credential.user)) {
+                    await signOut(auth);
+                    showToast('هذا الحساب غير مصرح له بإدارة الموقع.');
+                    return;
+                }
+                closeLoginModal();
+                showToast('تم تسجيل الدخول بنجاح.');
+            } catch (error) {
+                console.error('فشل تسجيل الدخول:', error);
+                showToast('تعذر تسجيل الدخول. تحققي من البريد وكلمة المرور.');
+            }
+        };
+        window.logoutAdmin = async function() {
+            try { await signOut(auth); setAdminUI(false); showToast('تم تسجيل الخروج.'); }
+            catch (error) { console.error(error); showToast('تعذر تسجيل الخروج.'); }
+        };
+
+        window.handleImageUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) { showToast('اختاري ملف صورة صالحًا.'); event.target.value = ''; return; }
+            if (file.size > 5 * 1024 * 1024) { showToast('حجم الصورة يجب ألا يتجاوز 5 ميجابايت.'); event.target.value = ''; return; }
+            selectedImageFile = file;
+            document.getElementById('file-label-text').innerText = 'تم اختيار الصورة ✓';
+            document.getElementById('input-image').value = '';
+            updateLivePreview();
+        };
+        window.handleUrlImageInput = function() {
+            selectedImageFile = null;
+            document.getElementById('input-file').value = '';
+            document.getElementById('file-label-text').innerText = 'اختيار صورة من الجهاز';
+            updateLivePreview();
+        };
+
+        window.openAddModal = function() {
+            if (!isAdminMode) return;
+            document.getElementById('achievement-form').reset();
+            document.getElementById('edit-doc-id').value = '';
+            selectedImageFile = null;
+            document.getElementById('file-label-text').innerText = 'اختيار صورة من الجهاز';
+            document.getElementById('modal-form-title').innerText = 'رفع إنجاز أو مبادرة جديدة';
+            document.getElementById('save-submit-btn').innerText = 'حفظ ونشر للجميع';
+            const modal = document.getElementById('add-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+            updateLivePreview();
+        };
+        window.openEditModal = function(id) {
+            if (!isAdminMode) return;
+            const item = achievementsList.find(entry => entry.id === id);
+            if (!item) return;
+            document.getElementById('edit-doc-id').value = item.id;
+            document.getElementById('input-title').value = item.title || '';
+            document.getElementById('input-category').value = item.category || 'مبادرات تعليمية';
+            document.getElementById('input-author').value = item.author || '';
+            document.getElementById('input-date').value = item.date || '';
+            document.getElementById('input-desc').value = item.description || '';
+            document.getElementById('input-image').value = item.image || '';
+            document.getElementById('input-file').value = '';
+            selectedImageFile = null;
+            document.getElementById('file-label-text').innerText = 'تغيير الصورة من الجهاز';
+            document.getElementById('modal-form-title').innerText = 'تعديل بيانات الإنجاز';
+            document.getElementById('save-submit-btn').innerText = 'حفظ التعديلات';
+            const modal = document.getElementById('add-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+            updateLivePreview();
+        };
+        window.closeAddModal = function() {
+            const modal = document.getElementById('add-modal'); modal.classList.add('hidden'); modal.classList.remove('flex');
+        };
+        window.updateLivePreview = function() {
+            const title = document.getElementById('input-title').value.trim();
+            const category = document.getElementById('input-category').value;
+            const desc = document.getElementById('input-desc').value.trim();
+            const preview = document.getElementById('preview-img');
+            document.getElementById('preview-title').innerText = title || 'عنوان الإنجاز سيظهر هنا';
+            document.getElementById('preview-cat').innerText = category;
+            document.getElementById('preview-desc').innerText = desc || 'وصف مختصر للإنجاز وأثره في البيئة المدرسية...';
+            if (selectedImageFile) preview.src = URL.createObjectURL(selectedImageFile);
+            else preview.src = safeImageUrl(document.getElementById('input-image').value.trim());
+        };
+
+        async function uploadSelectedImage() {
+            if (!selectedImageFile) return null;
+            const safeName = selectedImageFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'image.jpg';
+            const imageRef = ref(storage, `school_achievements/${currentUser.uid}/${Date.now()}-${safeName}`);
+            await uploadBytes(imageRef, selectedImageFile, { contentType: selectedImageFile.type });
+            return await getDownloadURL(imageRef);
+        }
+
+        window.handleSaveAchievement = async function(event) {
+            event.preventDefault();
+            if (!isAdminMode || !currentUser) { showToast('سجلي الدخول بحساب الإدارة أولًا.'); return; }
+            const editId = document.getElementById('edit-doc-id').value;
+            const title = document.getElementById('input-title').value.trim();
+            const category = document.getElementById('input-category').value;
+            const author = document.getElementById('input-author').value.trim();
+            const date = document.getElementById('input-date').value.trim();
+            const description = document.getElementById('input-desc').value.trim();
+            const enteredImageUrl = document.getElementById('input-image').value.trim();
+            const oldItem = achievementsList.find(item => item.id === editId);
+            const submit = document.getElementById('save-submit-btn');
+            submit.disabled = true; submit.innerText = 'جاري الحفظ...';
+            try {
+                let image = oldItem?.image || '';
+                if (selectedImageFile) image = await uploadSelectedImage();
+                else if (enteredImageUrl) {
+                    const parsed = new URL(enteredImageUrl);
+                    if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('رابط الصورة غير صالح');
+                    image = parsed.href;
+                }
+                const data = { title, category, author, date, description, image };
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'school_achievements', editId), data);
+                    showToast('تم تحديث الإنجاز بنجاح.');
+                } else {
+                    await addDoc(achievementsCollection(), { ...data, createdAt: Date.now() });
+                    showToast('تم نشر الإنجاز بنجاح.');
+                }
+                selectedImageFile = null;
+                closeAddModal();
+                document.getElementById('achievements').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('خطأ أثناء حفظ الإنجاز:', error);
+                showToast('تعذر الحفظ. تحققي من الاتصال وقواعد Firestore وStorage.');
+            } finally {
+                submit.disabled = false;
+                submit.innerText = editId ? 'حفظ التعديلات' : 'حفظ ونشر للجميع';
+            }
+        };
+
+        window.promptDeleteAchievement = function(id) {
+            if (!isAdminMode) return;
+            pendingDeleteId = id;
+            const modal = document.getElementById('delete-confirm-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.closeDeleteModal = function() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('delete-confirm-modal'); modal.classList.add('hidden'); modal.classList.remove('flex');
+        };
+        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+            if (!pendingDeleteId || !isAdminMode) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'school_achievements', pendingDeleteId));
+                showToast('تم حذف الإنجاز.');
+            } catch (error) {
+                console.error('خطأ في الحذف:', error); showToast('تعذر الحذف. تحققي من صلاحيات الإدارة.');
+            } finally { closeDeleteModal(); }
+        });
+
+        window.openSettingsModal = function() {
+            if (!isAdminMode) return;
+            document.getElementById('set-initiatives').value = siteSettings.initiatives || '';
+            document.getElementById('set-students').value = siteSettings.students || '';
+            document.getElementById('set-events').value = siteSettings.events || '';
+            document.getElementById('set-partnership').value = siteSettings.partnership || '';
+            document.getElementById('set-telegram').value = siteSettings.telegramUrl || '';
+            const modal = document.getElementById('settings-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.closeSettingsModal = function() {
+            const modal = document.getElementById('settings-modal'); modal.classList.add('hidden'); modal.classList.remove('flex');
+        };
+        window.handleSaveSettings = async function(event) {
+            event.preventDefault();
+            if (!isAdminMode) return;
+            const telegramUrl = document.getElementById('set-telegram').value.trim();
+            if (telegramUrl && !safeTelegramUrl(telegramUrl)) { showToast('أدخلي رابط قناة صحيحًا يبدأ بـ https://t.me/'); return; }
+            const updated = {
+                initiatives: document.getElementById('set-initiatives').value.trim(),
+                students: document.getElementById('set-students').value.trim(),
+                events: document.getElementById('set-events').value.trim(),
+                partnership: document.getElementById('set-partnership').value.trim(),
+                telegramUrl
+            };
+            try {
+                await setDoc(settingsDocument(), updated, { merge: true });
+                siteSettings = { ...siteSettings, ...updated }; applySettingsToUI();
+                showToast('تم حفظ إعدادات البوابة.'); closeSettingsModal();
+            } catch (error) {
+                console.error('خطأ في حفظ الإعدادات:', error); showToast('تعذر حفظ الإعدادات. تحققي من الصلاحيات.');
+            }
+        };
+
+        window.openDetailsModal = function(id) {
+            const item = achievementsList.find(entry => entry.id === id);
+            if (!item) return;
+            document.getElementById('detail-img').src = safeImageUrl(item.image);
+            document.getElementById('detail-cat').innerText = item.category || '';
+            document.getElementById('detail-date').querySelector('span').innerText = item.date || '';
+            document.getElementById('detail-title').innerText = item.title || '';
+            document.getElementById('detail-desc').innerText = item.description || '';
+            document.getElementById('detail-author').innerText = 'الجهة المنفذة: ' + (item.author || '');
+            const modal = document.getElementById('details-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.closeDetailsModal = function() {
+            const modal = document.getElementById('details-modal'); modal.classList.add('hidden'); modal.classList.remove('flex');
+        };
+        window.toggleMobileMenu = function() { document.getElementById('mobile-menu').classList.toggle('hidden'); };
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3500);
+        };
+
+        window.addEventListener('click', (event) => {
+            if (event.target === document.getElementById('add-modal')) closeAddModal();
+            if (event.target === document.getElementById('details-modal')) closeDetailsModal();
+            if (event.target === document.getElementById('login-modal')) closeLoginModal();
+            if (event.target === document.getElementById('settings-modal')) closeSettingsModal();
+            if (event.target === document.getElementById('delete-confirm-modal')) closeDeleteModal();
+        });
+
+        initApp();
+    </script>
+</body>
+</html>
